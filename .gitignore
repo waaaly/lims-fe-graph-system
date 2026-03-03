@@ -45,3 +45,6 @@ coverage/
 # Project specific
 analysis-cache.json
 graph-cache.json
+
+# Claude Code settings
+.claude/
