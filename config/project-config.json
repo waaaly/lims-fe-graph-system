@@ -1,0 +1,130 @@
+{
+  "project": {
+    "name": "v3-labscare",
+    "type": "git",
+    "description": "Vue2 + TypeScript LIMS 前端项目",
+    "local": {
+      "path": "D:/rocky-work/v3-labscare"
+    },
+    "git": {
+      "url": "http://47.119.136.129:8080/root/v3-labscare.git",
+      "branch": "master",
+      "tag": "",
+      "clonePath": "./git-repos",
+      "cleanClone": false,
+      "depth": 1,
+      "skipLfs": false,
+      "auth": {
+        "username": "tanghuafu-dev",
+        "password": "dev5426986"
+      }
+    }
+  },
+  "analysis": {
+    "patterns": [
+      "src/**/*.vue",
+      "src/**/*.ts",
+      "src/**/*.js",
+      "src/**/*.tsx",
+      "src/**/*.jsx"
+    ],
+    "exclude": [
+      "**/node_modules/**",
+      "**/dist/**",
+      "**/test/**",
+      "**/*.test.*",
+      "**/*.spec.*",
+      "**/*.d.ts"
+    ],
+    "maxFileSize": "1024 * 1024",
+    "parseVueSFC": true,
+    "extractComments": true,
+    "followImports": true
+  },
+  "output": {
+    "path": "./outputs",
+    "cleanBeforeRun": false,
+    "prettyPrint": true,
+    "indent": 2
+  },
+  "graph": {
+    "includeNodeTypes": [
+      "component",
+      "api",
+      "store",
+      "route",
+      "directive",
+      "mixin",
+      "util"
+    ],
+    "edgeTypes": {
+      "uses": "组件使用子组件",
+      "calls": "组件调用API",
+      "references": "组件引用Store",
+      "navigates": "组件跳转路由",
+      "extends": "组件继承Mixin",
+      "imports": "文件导入"
+    },
+    "enrichment": {
+      "generateReverseIndex": true,
+      "calculateImpactAnalysis": true,
+      "generateDependencyClosures": true,
+      "riskScoreThreshold": 0.5
+    }
+  },
+  "business": {
+    "autoDetectDomains": true,
+    "domainMapping": {
+      "sample": ["样本", "sample", "specimen", "样品"],
+      "detection": ["检验", "detection", "gauging", "测试", "检测"],
+      "report": ["报告", "report", "文档", "document", "模板"],
+      "instrument": ["仪器", "instrument", "设备", "equipment"],
+      "permission": ["权限", "permission", "auth", "角色", "role"],
+      "workflow": ["流程", "workflow", "process", "审批", "approval"]
+    },
+    "directoryMapping": {
+      "样本管理": ["**/sample*/**", "**/标本*/**"],
+      "检验管理": ["**/detection*/**", "**/gauging*/**"],
+      "报告管理": ["**/report*/**", "**/document*/**"],
+      "仪器管理": ["**/instrument*/**", "**/设备*/**"],
+      "权限管理": ["**/auth*/**", "**/permission*/**", "**/role*/**"]
+    }
+  },
+  "rag": {
+    "chunkTypes": ["component", "api", "store", "flow"],
+    "chunkSize": {
+      "component": 1000,
+      "api": 800,
+      "store": 1200,
+      "flow": 2000
+    },
+    "embedding": {
+      "dimension": 256,
+      "injectGraphContext": true,
+      "includeRelations": true,
+      "useOptimizedGenerator": true
+    },
+    "metadata": {
+      "includeDependencies": true,
+      "includeBusinessDomain": true,
+      "includeKeywords": true,
+      "maxKeywords": 10
+    },
+    "performance": {
+      "enableCaching": true,
+      "batchSize": 50,
+      "parallelProcessing": true,
+      "maxConcurrency": 4,
+      "useBatchedIO": true,
+      "similarityThreshold": 0.2,
+      "maxSimilarChunks": 5
+    }
+  },
+  "incremental": {
+    "enabled": true,
+    "gitDiffBase": "HEAD~1",
+    "reanalyzeDependents": true,
+    "cacheAnalysis": true,
+    "cachePath": "./analysis-cache.json"
+  }
+}

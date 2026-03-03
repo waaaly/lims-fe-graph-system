@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run build)",
+      "Bash(node scripts/incremental-update.js --help)",
+      "Bash(timeout 5 node scripts/incremental-update.js)",
+      "Bash(timeout 10 node scripts/incremental-update.js)",
+      "Bash(node -c scripts/examples/basic-usage.js)",
+      "Bash(timeout 5 node scripts/examples/basic-usage.js)",
+      "Bash(git remote add:*)",
+      "Skill(commit-commands:commit-push-pr)",
+      "Bash(git add:*)"
+    ]
+  }
+}
